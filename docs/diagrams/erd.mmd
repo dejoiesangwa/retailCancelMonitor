@@ -1,0 +1,65 @@
+erDiagram
+  LOAD_BATCH ||--o{ STG_RETAIL_TRANSACTION : contains
+  STG_RETAIL_TRANSACTION ||--o{ DATA_QUALITY_ISSUE : has
+  LOAD_BATCH ||--o{ ETL_CLEANING_LOG : records
+  LOAD_BATCH ||--o{ INVOICE : sourced
+  COUNTRY ||--o{ INVOICE : classifies
+  CUSTOMER o|--o{ INVOICE : places
+  INVOICE ||--|{ INVOICE_ITEM : contains
+  PRODUCT ||--o{ INVOICE_ITEM : identifies
+
+  LOAD_BATCH {
+    number batch_id PK
+    varchar source_file_name
+    char source_sha256
+    varchar status
+  }
+  STG_RETAIL_TRANSACTION {
+    number stage_row_id PK
+    number batch_id FK
+    number source_row_number
+    varchar invoice_no_text
+    varchar stock_code_text
+    varchar row_status
+  }
+  DATA_QUALITY_ISSUE {
+    number issue_id PK
+    number stage_row_id FK
+    varchar issue_code
+    varchar severity
+  }
+  COUNTRY {
+    number country_id PK
+    varchar country_name UK
+  }
+  CUSTOMER {
+    number customer_id PK
+  }
+  PRODUCT {
+    number product_id PK
+    varchar stock_code UK
+    varchar description
+  }
+  INVOICE {
+    number invoice_id PK
+    varchar invoice_no UK
+    timestamp invoice_date
+    number customer_id FK
+    number country_id FK
+    varchar transaction_type
+    number source_batch_id FK
+  }
+  INVOICE_ITEM {
+    number invoice_item_id PK
+    number invoice_id FK
+    number product_id FK
+    number quantity
+    number unit_price
+    number line_amount
+  }
+  ETL_CLEANING_LOG {
+    number cleaning_log_id PK
+    number batch_id FK
+    varchar step_name
+    number affected_row_count
+  }

@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Operator[Data operator]
+    A[Choose preserved sample]
+    B[Start Python loader]
+  end
+  subgraph Python[Python transport]
+    C[Create load batch]
+    D[Insert all-text staging rows]
+    E[Mark batch STAGED]
+  end
+  subgraph Oracle[Oracle PL/SQL]
+    F[Validate formats and rules]
+    G{Row result}
+    H[Record warning or error]
+    I[Load parents then invoices and lines]
+    J[Publish views and summaries]
+  end
+  subgraph Analyst[Retail analyst]
+    K[Filter dashboard]
+    L[Investigate cancellations and issues]
+  end
+
+  A --> B --> C --> D --> E --> F --> G
+  G -->|Valid or warning only| I --> J --> K --> L
+  G -->|Rejected or duplicate| H --> J

@@ -1,0 +1,38 @@
+{
+  "project_dataset_file": "data/raw/retail_1000_rows.csv",
+  "project_dataset_sha256": "A780C2602DDD3849695C265D985A57026C636332A2676E9AFC8C257E3AD827B6",
+  "row_count": 1000,
+  "distinct_invoice_count": 21,
+  "sale_invoice_count": 16,
+  "cancellation_invoice_count": 5,
+  "distinct_product_count": 814,
+  "distinct_customer_count": 18,
+  "distinct_country_count": 2,
+  "sale_row_count": 990,
+  "cancellation_row_count": 10,
+  "invoice_date_min": "2010-12-03 15:39:00",
+  "invoice_date_max": "2011-12-08 11:51:00",
+  "country_row_counts": {
+    "United Kingdom": 991,
+    "Germany": 9
+  },
+  "quality_counts": {
+    "missing_invoice_no": 0,
+    "missing_stock_code": 0,
+    "missing_description": 1,
+    "missing_customer_id": 253,
+    "missing_country": 0,
+    "invalid_quantity": 0,
+    "nonpositive_quantity": 11,
+    "negative_quantity_without_c_prefix": 1,
+    "c_prefix_with_positive_quantity": 0,
+    "invalid_unit_price": 0,
+    "nonpositive_unit_price": 1,
+    "invalid_invoice_date": 0,
+    "exact_duplicate_rows_beyond_first": 5,
+    "invoices_with_multiple_customers": 0,
+    "invoices_with_multiple_countries": 0,
+    "products_with_multiple_descriptions": 4,
+    "customers_with_multiple_countries": 0
+  }
+}
