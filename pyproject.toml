@@ -1,0 +1,13 @@
+[project]
+name = "retail-cancellation-monitor"
+version = "1.0.0"
+description = "Oracle PL/SQL retail sales and cancellation monitoring dashboard"
+requires-python = "~=3.12.0"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "oracledb>=2.5,<4",
+  "python-dotenv>=1.0,<2",
+]
+
+[tool.vercel]
+entrypoint = "api.index:app"

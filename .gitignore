@@ -27,3 +27,4 @@ tmp/
 outputs/
 data/raw/Online Retail.xlsx
 .chart-data-*/
+~$*.pptx

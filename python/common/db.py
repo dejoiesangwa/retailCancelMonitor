@@ -24,4 +24,14 @@ def oracle_settings() -> dict[str, str]:
 
 def connect() -> oracledb.Connection:
     """Return a thin-mode Oracle connection to the project PDB."""
-    return oracledb.connect(**oracle_settings())
+    settings = oracle_settings()
+    wallet_location = os.getenv("ORACLE_WALLET_LOCATION", "").strip()
+    wallet_password = os.getenv("ORACLE_WALLET_PASSWORD", "")
+    config_dir = os.getenv("ORACLE_CONFIG_DIR", "").strip()
+    if wallet_location:
+        settings["wallet_location"] = wallet_location
+    if wallet_password:
+        settings["wallet_password"] = wallet_password
+    if config_dir:
+        settings["config_dir"] = config_dir
+    return oracledb.connect(**settings)

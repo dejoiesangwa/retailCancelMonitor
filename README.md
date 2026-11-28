@@ -103,6 +103,16 @@ Detailed commands and expected evidence are provided in each folder.
 
 The repository contains the implementation foundation for Phases 0-IV and modular PL/SQL, auditing, and innovation components for the remaining roadmap phases. Future lecturer instructions for Phases V-VII must be compared with the existing implementation before final submission.
 
+## Hosting
+
+- Local full dashboard: `streamlit run innovation/app.py`
+- Vercel ASGI dashboard: `api/index.py`, configured by `pyproject.toml`
+- Deployment instructions: `docs/deployment/vercel.md`
+
+Vercel cannot reach an Oracle XE service running at `localhost` on a personal computer.
+The hosted dashboard requires the schema on a network-accessible Oracle database and the
+Oracle connection values configured as Vercel environment variables.
+
 ## References
 
 References are maintained in `docs/research/research_log.md`.

@@ -20,3 +20,6 @@ is both commercially meaningful and supported by clean data.
 
 The dashboard provides overview KPIs, daily trends, cancellation products, transaction
 details, and quality issue counts. Filters are sent as bind variables to Oracle.
+
+For Vercel, use the lightweight FastAPI adapter in `api/index.py`; Vercel does not import
+the Streamlit script as an ASGI application. See `docs/deployment/vercel.md`.
