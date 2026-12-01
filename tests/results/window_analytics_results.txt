@@ -1,0 +1,134 @@
+1. Which products create the highest cancellation value?
+
+STOCK_CODE                                                                                                                                                                                                                  
+----------------------------------------                                                                                                                                                                                    
+DESCRIPTION                                                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CANCELLATION_VALUE CANCELLATION_RANK                                                                                                                                                                                        
+------------------ -----------------                                                                                                                                                                                        
+23085                                                                                                                                                                                                                       
+ANTIQUE SILVER BAUBLE LAMP                                                                                                                                                                                                  
+              16.5                 1                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+84946                                                                                                                                                                                                                       
+ANTIQUE SILVER T-LIGHT GLASS                                                                                                                                                                                                
+               7.5                 2                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+22278                                                                                                                                                                                                                       
+OVERNIGHT BAG VINTAGE ROSE PAISLEY                                                                                                                                                                                          
+              4.95                 3                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+22720                                                                                                                                                                                                                       
+SET OF 3 CAKE TINS PANTRY DESIGN                                                                                                                                                                                            
+              4.95                 3                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+23245                                                                                                                                                                                                                       
+SET OF 3 REGENCY CAKE TINS                                                                                                                                                                                                  
+              4.95                 3                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+23424                                                                                                                                                                                                                       
+GINGHAM RECIPE BOOK BOX                                                                                                                                                                                                     
+              4.95                 3                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+22065                                                                                                                                                                                                                       
+CHRISTMAS PUDDING TRINKET POT                                                                                                                                                                                               
+              4.35                 4                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+21314                                                                                                                                                                                                                       
+SMALL GLASS HEART TRINKET POT                                                                                                                                                                                               
+               4.2                 5                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+22666                                                                                                                                                                                                                       
+RECIPE BOX PANTRY YELLOW DESIGN                                                                                                                                                                                             
+              2.95                 6                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+22909                                                                                                                                                                                                                       
+SET OF 20 VINTAGE CHRISTMAS NAPKINS                                                                                                                                                                                         
+               .85                 7                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+10133                                                                                                                                                                                                                       
+COLOURING PENCILS BROWN TUBE                                                                                                                                                                                                
+                 0                 8                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+10135                                                                                                                                                                                                                       
+COLOURING PENCILS BROWN TUBE                                                                                                                                                                                                
+                 0                 8                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+15036                                                                                                                                                                                                                       
+ASSORTED COLOURS SILK FAN                                                                                                                                                                                                   
+                 0                 8                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+15039                                                                                                                                                                                                                       
+SANDALWOOD FAN                                                                                                                                                                                                              
+                 0                 8                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+15044A                                                                                                                                                                                                                      
+PINK PAPER PARASOL                                                                                                                                                                                                          
+                 0                 8                                                                                                                                                                                        
+                                                                                                                                                                                                                            
+
+15 rows selected.
+
+2. How did daily net value change from the preceding transaction day?
+
+TRANSACTI SIGNED_NET_VALUE PREVIOUS_DAY_VALUE CHANGE_FROM_PREVIOUS_DAY                                                                                                                                                      
+--------- ---------------- ------------------ ------------------------                                                                                                                                                      
+16-DEC-10            -4.95                                                                                                                                                                                                  
+02-FEB-11           349.89              -4.95                   354.84                                                                                                                                                      
+18-APR-11             -7.5             349.89                  -357.39                                                                                                                                                      
+26-APR-11           358.38               -7.5                   365.88                                                                                                                                                      
+03-MAY-11          1132.95             358.38                   774.57                                                                                                                                                      
+08-JUN-11            57.78            1132.95                 -1075.17                                                                                                                                                      
+21-JUN-11          1207.28              57.78                   1149.5                                                                                                                                                      
+17-JUL-11           345.23            1207.28                  -862.05                                                                                                                                                      
+19-JUL-11            335.1             345.23                   -10.13                                                                                                                                                      
+14-SEP-11            -23.4              335.1                   -358.5                                                                                                                                                      
+15-SEP-11           315.69              -23.4                   339.09                                                                                                                                                      
+09-OCT-11           166.03             315.69                  -149.66                                                                                                                                                      
+12-OCT-11            90.15             166.03                   -75.88                                                                                                                                                      
+19-OCT-11           121.65              90.15                     31.5                                                                                                                                                      
+01-NOV-11           161.85             121.65                     40.2                                                                                                                                                      
+10-NOV-11            -16.5             161.85                  -178.35                                                                                                                                                      
+14-NOV-11          8425.54              -16.5                  8442.04                                                                                                                                                      
+15-NOV-11          3153.19            8425.54                 -5272.35                                                                                                                                                      
+07-DEC-11            450.8            3153.19                 -2702.39                                                                                                                                                      
+08-DEC-11             -3.8              450.8                   -454.6                                                                                                                                                      
+
+20 rows selected.
+
+3. What cumulative net value had the project reached after each day?
+
+TRANSACTI DAILY_NET_VALUE RUNNING_NET_VALUE                                                                                                                                                                                 
+--------- --------------- -----------------                                                                                                                                                                                 
+16-DEC-10           -4.95             -4.95                                                                                                                                                                                 
+02-FEB-11          349.89            344.94                                                                                                                                                                                 
+18-APR-11            -7.5            337.44                                                                                                                                                                                 
+26-APR-11          358.38            695.82                                                                                                                                                                                 
+03-MAY-11         1132.95           1828.77                                                                                                                                                                                 
+08-JUN-11           57.78           1886.55                                                                                                                                                                                 
+21-JUN-11         1207.28           3093.83                                                                                                                                                                                 
+17-JUL-11          345.23           3439.06                                                                                                                                                                                 
+19-JUL-11           335.1           3774.16                                                                                                                                                                                 
+14-SEP-11           -23.4           3750.76                                                                                                                                                                                 
+15-SEP-11          315.69           4066.45                                                                                                                                                                                 
+09-OCT-11          166.03           4232.48                                                                                                                                                                                 
+12-OCT-11           90.15           4322.63                                                                                                                                                                                 
+19-OCT-11          121.65           4444.28                                                                                                                                                                                 
+01-NOV-11          161.85           4606.13                                                                                                                                                                                 
+10-NOV-11           -16.5           4589.63                                                                                                                                                                                 
+14-NOV-11         8425.54          13015.17                                                                                                                                                                                 
+15-NOV-11         3153.19          16168.36                                                                                                                                                                                 
+07-DEC-11           450.8          16619.16                                                                                                                                                                                 
+08-DEC-11            -3.8          16615.36                                                                                                                                                                                 
+
+20 rows selected.
+
+4. What share of gross sales value came from each country?
+
+COUNTRY_NAME                                                                                         GROSS_SALES_VALUE GROSS_SALES_SHARE_PCT                                                                                
+---------------------------------------------------------------------------------------------------- ----------------- ---------------------                                                                                
+United Kingdom                                                                                                16326.28                 97.93                                                                                
+Germany                                                                                                         345.23                  2.07                                                                                
+
+2 rows selected.
+

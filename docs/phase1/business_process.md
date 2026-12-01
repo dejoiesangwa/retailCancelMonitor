@@ -36,10 +36,10 @@ Retail sales and cancellation integrity monitoring
   mismatch: record an error and exclude the row from normalized tables.
 - Inconsistent country or customer within one invoice: reject all affected rows.
 
-## Publication note
+## Published editable sources
 
-`docs/diagrams/business_process.mmd` is the editable source. The lecturer also requests a
-published editable link; add the final diagrams.net, Lucidchart, or approved institutional
-link here after publishing from the student's account:
+- Mermaid: <https://github.com/dejoiesangwa/retailCancelMonitor/blob/main/docs/diagrams/business_process.mmd>
+- diagrams.net: <https://github.com/dejoiesangwa/retailCancelMonitor/blob/main/docs/business_process/business_process.drawio>
 
-`REPLACE_WITH_PUBLISHED_EDITABLE_PROCESS_LINK`
+Both files are text-based, committed, downloadable, and editable. The exported PNG is
+stored beside the diagrams.net source for presentation and marking.

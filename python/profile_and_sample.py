@@ -1,3 +1,5 @@
+# Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
+# Project: Retail Cancellation Monitor
 """Profile the raw UCI Online Retail workbook and create a reproducible sample.
 
 The source workbook is opened read-only and is never modified. Sampling is done at

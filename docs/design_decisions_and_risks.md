@@ -15,14 +15,14 @@
   staging.
 - Sampling keeps complete invoices and uses a documented fixed seed.
 
-## Remaining decisions that require the student
+## Final decisions
 
-1. **Student ID and group.** These determine the required PDB name, SQL header values, and
-   EM Express port. Guessing them would create invalid Phase III evidence.
-2. **Published process link.** Phase I requests a published editable diagram link. The
-   editable Mermaid source is ready, but publication must use an approved student account.
-3. **Future Phase V–VII instructions.** The current package and triggers form a clean base,
-   but their exact rubric cannot be assumed until the lecturer releases it.
+1. Student identity is Dejoie Sangwa, `202521SEN209`, Group `I`.
+2. The final PDB is `i_202521sen209_dejoie_rcm_db` and the EM Express port is `5509`.
+3. GitHub hosts the editable Mermaid and diagrams.net sources used for the published
+   business-process link.
+4. Phase V–VII requirements are implemented and verified without expanding the project
+   beyond Oracle PL/SQL, a small Python loader, and a small Python dashboard.
 
 ## Risks and responses
 

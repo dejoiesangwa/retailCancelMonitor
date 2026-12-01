@@ -1,0 +1,39 @@
+PASS | weekday INSERT denied | ORA-20060: PRODUCT INSERT is denied on weekdays and registered public holidays.                                                                                                                                  
+PASS | weekday UPDATE denied | ORA-20060: PRODUCT UPDATE is denied on weekdays and registered public holidays.                                                                                                                                  
+PASS | weekday DELETE denied | ORA-20060: PRODUCT DELETE is denied on weekdays and registered public holidays.                                                                                                                                  
+PASS | holiday INSERT denied | ORA-20060: PRODUCT INSERT is denied on weekdays and registered public holidays.                                                                                                                                  
+PASS | weekend INSERT allowed                                                                                                                                                                                                                   
+
+PL/SQL procedure successfully completed.
+
+=== Every test attempt remains in the autonomous audit log ===
+
+  AUDIT_ID TABLE_NAME                     OPERATION_ ACTION_RES                                                                                                                                                                                 
+---------- ------------------------------ ---------- ----------                                                                                                                                                                                 
+ACTION_MESSAGE                                                                                                                                                                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CHANGED_BY                                                                                                                       CHANGED_AT                                                                                                     
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                                                            
+        22 PRODUCT                        INSERT     DENIED                                                                                                                                                                                     
+PRODUCT INSERT is denied on weekdays and registered public holidays.                                                                                                                                                                            
+DEJOIE_ADMIN                                                                                                                     2026-12-01 09:13:46                                                                                            
+                                                                                                                                                                                                                                                
+        23 PRODUCT                        UPDATE     DENIED                                                                                                                                                                                     
+PRODUCT UPDATE is denied on weekdays and registered public holidays.                                                                                                                                                                            
+DEJOIE_ADMIN                                                                                                                     2026-12-01 09:13:46                                                                                            
+                                                                                                                                                                                                                                                
+        24 PRODUCT                        DELETE     DENIED                                                                                                                                                                                     
+PRODUCT DELETE is denied on weekdays and registered public holidays.                                                                                                                                                                            
+DEJOIE_ADMIN                                                                                                                     2026-12-01 09:13:46                                                                                            
+                                                                                                                                                                                                                                                
+        25 PRODUCT                        INSERT     DENIED                                                                                                                                                                                     
+PRODUCT INSERT is denied on weekdays and registered public holidays.                                                                                                                                                                            
+DEJOIE_ADMIN                                                                                                                     2026-12-01 09:13:46                                                                                            
+                                                                                                                                                                                                                                                
+        26 PRODUCT                        INSERT     ALLOWED                                                                                                                                                                                    
+Weekend action allowed by the retail calendar rule.                                                                                                                                                                                             
+DEJOIE_ADMIN                                                                                                                     2026-12-01 09:13:46                                                                                            
+                                                                                                                                                                                                                                                
+
+5 rows selected.
+

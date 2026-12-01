@@ -1,0 +1,6 @@
+PASS | reporting view readable | rows=994
+PASS | SQL injection payload treated as data | rows=0
+PASS | dashboard DML blocked | ORA-00942: table or view does not exist
+
+The final line proves that RCM_DASHBOARD cannot resolve or modify the protected PRODUCT
+table. The account can query only the seven explicitly granted DEJOIE_ADMIN views.

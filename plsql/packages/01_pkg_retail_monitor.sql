@@ -1,4 +1,4 @@
--- Student: Dejoie Sangwa | ID: REPLACE_WITH_STUDENT_ID | Group: REPLACE_WITH_GROUP
+-- Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
 -- Project: Retail Cancellation Monitor | PL/SQL validation and loading package
 SET ECHO ON
 SET FEEDBACK ON
@@ -16,6 +16,9 @@ CREATE OR REPLACE PACKAGE pkg_retail_monitor AS
     p_date_from IN DATE DEFAULT NULL,
     p_date_to   IN DATE DEFAULT NULL
   ) RETURN NUMBER;
+
+  FUNCTION invoice_total(p_invoice_no IN VARCHAR2) RETURN NUMBER;
+  FUNCTION customer_net_value(p_customer_id IN NUMBER) RETURN NUMBER;
 END pkg_retail_monitor;
 /
 
@@ -24,11 +27,17 @@ SHOW ERRORS PACKAGE pkg_retail_monitor
 CREATE OR REPLACE PACKAGE BODY pkg_retail_monitor AS
   FUNCTION parse_decimal(p_text IN VARCHAR2) RETURN NUMBER DETERMINISTIC IS
   BEGIN
+    IF TRIM(p_text) IS NULL THEN
+      RAISE_APPLICATION_ERROR(-20002, 'A decimal value is required.');
+    END IF;
     RETURN TO_NUMBER(
       TRIM(p_text),
       'FM9999999999999999990D999999999999999999',
       'NLS_NUMERIC_CHARACTERS=''.,'''
     );
+  EXCEPTION
+    WHEN VALUE_ERROR THEN
+      RAISE_APPLICATION_ERROR(-20003, 'Invalid decimal value: ' || SUBSTR(p_text, 1, 40));
   END parse_decimal;
 
   PROCEDURE log_step(
@@ -302,6 +311,35 @@ CREATE OR REPLACE PACKAGE BODY pkg_retail_monitor AS
 
   PROCEDURE load_valid_rows(p_batch_id IN NUMBER) IS
     l_count NUMBER;
+    CURSOR c_invoice_items(cp_batch_id IN NUMBER) IS
+      SELECT i.invoice_id,
+             p.product_id,
+             parse_decimal(s.quantity_text) AS quantity,
+             parse_decimal(s.unit_price_text) AS unit_price,
+             s.source_row_number
+      FROM stg_retail_transaction s
+      JOIN invoice i ON i.invoice_no = TRIM(s.invoice_no_text)
+      JOIN product p ON p.stock_code = TRIM(s.stock_code_text)
+      WHERE s.batch_id = cp_batch_id
+        AND s.row_status = 'VALID'
+        AND NOT EXISTS (
+          SELECT 1
+          FROM invoice_item existing_item
+          WHERE existing_item.invoice_id = i.invoice_id
+            AND existing_item.source_row_number = s.source_row_number
+        )
+      ORDER BY s.source_row_number;
+    TYPE t_invoice_id_list IS TABLE OF invoice_item.invoice_id%TYPE INDEX BY PLS_INTEGER;
+    TYPE t_product_id_list IS TABLE OF invoice_item.product_id%TYPE INDEX BY PLS_INTEGER;
+    TYPE t_quantity_list IS TABLE OF invoice_item.quantity%TYPE INDEX BY PLS_INTEGER;
+    TYPE t_price_list IS TABLE OF invoice_item.unit_price%TYPE INDEX BY PLS_INTEGER;
+    TYPE t_source_row_list IS TABLE OF invoice_item.source_row_number%TYPE INDEX BY PLS_INTEGER;
+    l_invoice_ids  t_invoice_id_list;
+    l_product_ids  t_product_id_list;
+    l_quantities   t_quantity_list;
+    l_prices       t_price_list;
+    l_source_rows  t_source_row_list;
+    l_inserted     PLS_INTEGER := 0;
   BEGIN
     assert_batch_exists(p_batch_id);
 
@@ -381,26 +419,25 @@ CREATE OR REPLACE PACKAGE BODY pkg_retail_monitor AS
       );
     log_step(p_batch_id, 'invoices merged', SQL%ROWCOUNT);
 
-    INSERT INTO invoice_item (
-      invoice_id, product_id, quantity, unit_price, source_row_number
-    )
-    SELECT i.invoice_id,
-           p.product_id,
-           parse_decimal(s.quantity_text),
-           parse_decimal(s.unit_price_text),
-           s.source_row_number
-    FROM stg_retail_transaction s
-    JOIN invoice i ON i.invoice_no = TRIM(s.invoice_no_text)
-    JOIN product p ON p.stock_code = TRIM(s.stock_code_text)
-    WHERE s.batch_id = p_batch_id
-      AND s.row_status = 'VALID'
-      AND NOT EXISTS (
-        SELECT 1
-        FROM invoice_item existing_item
-        WHERE existing_item.invoice_id = i.invoice_id
-          AND existing_item.source_row_number = s.source_row_number
-      );
-    log_step(p_batch_id, 'invoice items inserted', SQL%ROWCOUNT);
+    OPEN c_invoice_items(p_batch_id);
+    LOOP
+      FETCH c_invoice_items BULK COLLECT INTO
+        l_invoice_ids, l_product_ids, l_quantities, l_prices, l_source_rows
+      LIMIT 200;
+      EXIT WHEN l_invoice_ids.COUNT = 0;
+
+      FORALL idx IN 1 .. l_invoice_ids.COUNT
+        INSERT INTO invoice_item (
+          invoice_id, product_id, quantity, unit_price, source_row_number
+        ) VALUES (
+          l_invoice_ids(idx), l_product_ids(idx), l_quantities(idx),
+          l_prices(idx), l_source_rows(idx)
+        );
+      l_inserted := l_inserted + SQL%ROWCOUNT;
+    END LOOP;
+    CLOSE c_invoice_items;
+    log_step(p_batch_id, 'invoice items inserted', l_inserted,
+             'Explicit cursor fetched in batches of 200; FORALL inserted each batch.');
 
     UPDATE stg_retail_transaction
     SET row_status = 'LOADED'
@@ -411,18 +448,27 @@ CREATE OR REPLACE PACKAGE BODY pkg_retail_monitor AS
     UPDATE load_batch
     SET status = 'PROCESSED', load_completed_at = SYSTIMESTAMP
     WHERE batch_id = p_batch_id;
+  EXCEPTION
+    WHEN OTHERS THEN
+      IF c_invoice_items%ISOPEN THEN
+        CLOSE c_invoice_items;
+      END IF;
+      RAISE_APPLICATION_ERROR(-20102, 'Loading valid rows failed: ' || SQLERRM);
   END load_valid_rows;
 
   PROCEDURE process_batch(p_batch_id IN NUMBER) IS
     l_error_message VARCHAR2(1000);
   BEGIN
+    pkg_retail_security.begin_system_action;
     SAVEPOINT before_batch_processing;
     validate_batch(p_batch_id);
     load_valid_rows(p_batch_id);
+    pkg_retail_security.end_system_action;
     COMMIT;
   EXCEPTION
     WHEN OTHERS THEN
       l_error_message := SUBSTR(SQLERRM, 1, 1000);
+      pkg_retail_security.end_system_action;
       ROLLBACK TO before_batch_processing;
       UPDATE load_batch
       SET status = 'FAILED',
@@ -434,34 +480,50 @@ CREATE OR REPLACE PACKAGE BODY pkg_retail_monitor AS
   END process_batch;
 
   PROCEDURE print_batch_summary(p_batch_id IN NUMBER) IS
-  BEGIN
-    DBMS_OUTPUT.PUT_LINE('Batch ' || p_batch_id || ' staging summary');
-    FOR rec IN (
+    CURSOR c_status(cp_batch_id IN NUMBER) IS
       SELECT row_status, COUNT(*) AS row_count
       FROM stg_retail_transaction
-      WHERE batch_id = p_batch_id
+      WHERE batch_id = cp_batch_id
       GROUP BY row_status
-      ORDER BY row_status
-    ) LOOP
-      DBMS_OUTPUT.PUT_LINE(
-        RPAD(rec.row_status, 12) || TO_CHAR(rec.row_count, 'FM999G999G999')
-      );
-    END LOOP;
-
-    DBMS_OUTPUT.PUT_LINE('Issue summary');
-    FOR rec IN (
+      ORDER BY row_status;
+    CURSOR c_issues(cp_batch_id IN NUMBER) IS
       SELECT dqi.issue_code, dqi.severity, COUNT(*) AS issue_count
       FROM data_quality_issue dqi
       JOIN stg_retail_transaction s ON s.stage_row_id = dqi.stage_row_id
-      WHERE s.batch_id = p_batch_id
+      WHERE s.batch_id = cp_batch_id
       GROUP BY dqi.issue_code, dqi.severity
-      ORDER BY dqi.severity, dqi.issue_code
-    ) LOOP
+      ORDER BY dqi.severity, dqi.issue_code;
+    l_status c_status%ROWTYPE;
+    l_issue  c_issues%ROWTYPE;
+  BEGIN
+    assert_batch_exists(p_batch_id);
+    DBMS_OUTPUT.PUT_LINE('Batch ' || p_batch_id || ' staging summary');
+    OPEN c_status(p_batch_id);
+    LOOP
+      FETCH c_status INTO l_status;
+      EXIT WHEN c_status%NOTFOUND;
       DBMS_OUTPUT.PUT_LINE(
-        RPAD(rec.severity || ' ' || rec.issue_code, 45) ||
-        TO_CHAR(rec.issue_count, 'FM999G999G999')
+        RPAD(l_status.row_status, 12) || TO_CHAR(l_status.row_count, 'FM999G999G999')
       );
     END LOOP;
+    CLOSE c_status;
+
+    DBMS_OUTPUT.PUT_LINE('Issue summary');
+    OPEN c_issues(p_batch_id);
+    LOOP
+      FETCH c_issues INTO l_issue;
+      EXIT WHEN c_issues%NOTFOUND;
+      DBMS_OUTPUT.PUT_LINE(
+        RPAD(l_issue.severity || ' ' || l_issue.issue_code, 45) ||
+        TO_CHAR(l_issue.issue_count, 'FM999G999G999')
+      );
+    END LOOP;
+    CLOSE c_issues;
+  EXCEPTION
+    WHEN OTHERS THEN
+      IF c_status%ISOPEN THEN CLOSE c_status; END IF;
+      IF c_issues%ISOPEN THEN CLOSE c_issues; END IF;
+      RAISE_APPLICATION_ERROR(-20103, 'Printing the batch summary failed: ' || SQLERRM);
   END print_batch_summary;
 
   FUNCTION cancellation_rate(
@@ -471,6 +533,9 @@ CREATE OR REPLACE PACKAGE BODY pkg_retail_monitor AS
     l_total_count NUMBER;
     l_cancel_count NUMBER;
   BEGIN
+    IF p_date_from IS NOT NULL AND p_date_to IS NOT NULL AND p_date_from > p_date_to THEN
+      RAISE_APPLICATION_ERROR(-20004, 'The start date must not be later than the end date.');
+    END IF;
     SELECT COUNT(*),
            SUM(CASE WHEN transaction_type = 'CANCELLATION' THEN 1 ELSE 0 END)
     INTO l_total_count, l_cancel_count
@@ -482,7 +547,56 @@ CREATE OR REPLACE PACKAGE BODY pkg_retail_monitor AS
       RETURN 0;
     END IF;
     RETURN ROUND((l_cancel_count / l_total_count) * 100, 2);
+  EXCEPTION
+    WHEN OTHERS THEN
+      RAISE;
   END cancellation_rate;
+
+  FUNCTION invoice_total(p_invoice_no IN VARCHAR2) RETURN NUMBER IS
+    l_total NUMBER;
+  BEGIN
+    IF TRIM(p_invoice_no) IS NULL THEN
+      RAISE_APPLICATION_ERROR(-20005, 'Invoice number is required.');
+    END IF;
+
+    SELECT SUM(line_amount)
+    INTO l_total
+    FROM vw_transaction_detail
+    WHERE invoice_no = TRIM(p_invoice_no);
+
+    IF l_total IS NULL THEN
+      RAISE_APPLICATION_ERROR(-20006, 'Invoice was not found: ' || SUBSTR(p_invoice_no, 1, 40));
+    END IF;
+    RETURN ROUND(l_total, 2);
+  EXCEPTION
+    WHEN OTHERS THEN
+      RAISE;
+  END invoice_total;
+
+  FUNCTION customer_net_value(p_customer_id IN NUMBER) RETURN NUMBER IS
+    l_customer_count PLS_INTEGER;
+    l_total NUMBER;
+  BEGIN
+    IF p_customer_id IS NULL OR p_customer_id <= 0 THEN
+      RAISE_APPLICATION_ERROR(-20007, 'A positive customer ID is required.');
+    END IF;
+
+    SELECT COUNT(*) INTO l_customer_count
+    FROM customer
+    WHERE customer_id = p_customer_id;
+    IF l_customer_count = 0 THEN
+      RAISE_APPLICATION_ERROR(-20008, 'Customer was not found: ' || p_customer_id);
+    END IF;
+
+    SELECT NVL(SUM(line_amount), 0)
+    INTO l_total
+    FROM vw_transaction_detail
+    WHERE customer_id = p_customer_id;
+    RETURN ROUND(l_total, 2);
+  EXCEPTION
+    WHEN OTHERS THEN
+      RAISE;
+  END customer_net_value;
 END pkg_retail_monitor;
 /
 

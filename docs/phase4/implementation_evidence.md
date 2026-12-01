@@ -2,12 +2,13 @@
 
 ## Compile and integration test
 
-The scripts were executed in an isolated local Oracle XE 21c schema inside `XEPDB1` on
-27 November 2026. This is development evidence, not a replacement for the student's final
-PDB screenshots.
+The scripts were rerun in the final local Oracle XE 21c PDB
+`I_202521SEN209_DEJOIE_RCM_DB` on 1 December 2026. The final evidence is under
+`screenshots/phase3/`, `screenshots/phase5/`, `screenshots/phase6/` and
+`screenshots/innovation/`.
 
-- All ten tables, eight foreign keys, nine initial explicit indexes, four views, one
-  package specification/body, and two triggers compiled.
+- All final tables, constraints, indexes, seven dashboard views, PL/SQL subprograms and
+  six assessed triggers compiled.
 - `USER_OBJECTS` reported zero invalid objects.
 - The final deterministic project dataset staged exactly 1,000 rows.
 - PL/SQL marked 994 rows loaded, five later exact duplicates, and one rejected row.
@@ -21,11 +22,11 @@ PDB screenshots.
   default no-action behavior. All temporary test records were rolled back.
 - The date-range plan changed from `TABLE ACCESS FULL` to `INDEX RANGE SCAN` after creating
   `IDX_INVOICE_DATE_DEMO`.
-- The Streamlit service started and returned HTTP 200 with health body `ok` while connected
-  to Oracle through `python-oracledb`.
+- The Streamlit service started on port 8501 and the FastAPI health adapter on port 8000
+  while both used the final named PDB through `python-oracledb`.
 
-## Final evidence still required
+## Final status
 
-The lecturer requires evidence from the correctly named student PDB. After student ID and
-group are supplied, rerun the scripts and capture the checklist in
-`docs/evidence_checklist.md`. Do not submit screenshots from the temporary compile schema.
+The Phase III–VII evidence checklist is complete. Raw SQL/PLSQL outputs are preserved in
+`tests/results/`, both formatted traces are under `trace/`, and the live dashboard displays
+the PDB and least-privilege session user.

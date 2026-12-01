@@ -1,4 +1,4 @@
--- Student: Dejoie Sangwa | ID: REPLACE_WITH_STUDENT_ID | Group: REPLACE_WITH_GROUP
+-- Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
 -- Project: Retail Cancellation Monitor | Phase IV: Views
 SET ECHO ON
 SET FEEDBACK ON
@@ -91,3 +91,30 @@ GROUP BY lb.batch_id,
 
 COMMENT ON TABLE vw_data_quality_summary IS
   'Counted data-quality issues by load batch, code, and severity.';
+
+CREATE OR REPLACE VIEW vw_dashboard_bounds AS
+SELECT MIN(TRUNC(invoice_date)) AS min_date,
+       MAX(TRUNC(invoice_date)) AS max_date
+FROM invoice;
+
+COMMENT ON TABLE vw_dashboard_bounds IS
+  'Minimum and maximum transaction dates exposed to the read-only dashboard user.';
+
+CREATE OR REPLACE VIEW vw_dashboard_countries AS
+SELECT country_name
+FROM country;
+
+COMMENT ON TABLE vw_dashboard_countries IS
+  'Country filter values exposed to the read-only dashboard user.';
+
+CREATE OR REPLACE VIEW vw_audit_security_summary AS
+SELECT TRUNC(changed_at) AS event_day,
+       table_name,
+       operation_type,
+       action_result,
+       COUNT(*) AS attempt_count
+FROM audit_log
+GROUP BY TRUNC(changed_at), table_name, operation_type, action_result;
+
+COMMENT ON TABLE vw_audit_security_summary IS
+  'Allowed and denied database attempts summarized for the security demonstration.';

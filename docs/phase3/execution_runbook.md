@@ -1,14 +1,15 @@
 # Phase III execution runbook
 
-The SQL is complete but the final PDB must not be created until the student ID and group
-are known. Those values determine the required PDB name and the `55xx` EM Express port.
+The final Phase III environment is created and verified on the student's local Oracle XE
+installation.
 
-## Required personal values
+## Final personal values
 
-- Student ID
-- Group: A, B, C, or D
-- PDB name following `group_studentid_dejoie_retail_db` and no more than 30 characters
-- EM port `55xx`, where `xx` is the final two ID digits
+- Student ID: `202521SEN209`
+- Group: `I`
+- PDB: `i_202521sen209_dejoie_rcm_db` (28 characters)
+- Administrator: `dejoie_admin`
+- EM Express HTTPS port: `5509`
 
 ## Evidence sequence
 
@@ -21,5 +22,6 @@ are known. Those values determine the required PDB name and the `55xx` EM Expres
    is unavailable.
 7. Keep secrets out of screenshots where possible and never commit `.env`.
 
-The current local XE inspection found `XEPDB1` open and `NOARCHIVELOG`. Phase III's archive
-change must happen only on the student's own installation and requires a CDB restart.
+Final verification on 1 December 2026 found the project PDB open `READ WRITE`, the CDB in
+`ARCHIVELOG`, all three project tablespaces configured for autoextend, and EM Express on
+port `5509`. The captured output is `screenshots/phase3/phase3_verification.txt`.

@@ -1,0 +1,95 @@
+=== Evidence timestamp ===
+
+CAPTURED_AT
+--------------------------
+2026-12-01 09:32:12 +02:00
+
+1 row selected.
+
+=== PDB exists and is open ===
+
+Session altered.
+
+old   3: WHERE LOWER(name) = LOWER('&pdb_name')
+new   3: WHERE LOWER(name) = LOWER('i_202521sen209_dejoie_rcm_db')
+
+NAME                                                                                                                             OPEN_MODE  RES
+-------------------------------------------------------------------------------------------------------------------------------- ---------- ---
+I_202521SEN209_DEJOIE_RCM_DB                                                                                                     READ WRITE NO
+
+1 row selected.
+
+=== Archive log mode (CDB scope) ===
+
+CDB_NAME  LOG_MODE
+--------- ------------
+XE        ARCHIVELOG
+
+1 row selected.
+
+=== PDB user and tablespaces ===
+old   1: ALTER SESSION SET CONTAINER = &pdb_name
+new   1: ALTER SESSION SET CONTAINER = i_202521sen209_dejoie_rcm_db
+
+Session altered.
+
+
+PDB_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+I_202521SEN209_DEJOIE_RCM_DB
+
+1 row selected.
+
+old   3: WHERE username = UPPER('&admin_user')
+new   3: WHERE username = UPPER('dejoie_admin')
+
+USERNAME                                                                                                                         ACCOUNT_STATUS                   DEFAULT_TABLESPACE
+-------------------------------------------------------------------------------------------------------------------------------- -------------------------------- ------------------------------
+TEMPORARY_TABLESPACE
+------------------------------
+DEJOIE_ADMIN                                                                                                                     OPEN                             RCM_DATA
+RCM_TEMP
+
+
+1 row selected.
+
+=== Permanent tablespace sizes and autoextend ===
+old   8: WHERE f.tablespace_name IN (UPPER('&data_tablespace'), UPPER('&index_tablespace'))
+new   8: WHERE f.tablespace_name IN (UPPER('rcm_data'), UPPER('rcm_idx'))
+
+TABLESPACE_NAME                   SIZE_MB AUT    NEXT_MB     MAX_MB
+------------------------------ ---------- --- ---------- ----------
+RCM_DATA                              100 YES         10       1024
+RCM_IDX                                50 YES         10        500
+
+2 rows selected.
+
+=== Temporary tablespace size and autoextend ===
+old   8: WHERE f.tablespace_name = UPPER('&temp_tablespace')
+new   8: WHERE f.tablespace_name = UPPER('rcm_temp')
+
+TABLESPACE_NAME                   SIZE_MB AUT    NEXT_MB     MAX_MB
+------------------------------ ---------- --- ---------- ----------
+RCM_TEMP                               50 YES         10        500
+
+1 row selected.
+
+=== User quotas ===
+old   3: WHERE username = UPPER('&admin_user')
+new   3: WHERE username = UPPER('dejoie_admin')
+
+USERNAME                                                                                                                         TABLESPACE_NAME                 MAX_BYTES
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------ ----------
+DEJOIE_ADMIN                                                                                                                     RCM_DATA                               -1
+DEJOIE_ADMIN                                                                                                                     RCM_IDX                                -1
+
+2 rows selected.
+
+=== EM Express HTTPS port ===
+
+EM_EXPRESS_HTTPS_PORT
+---------------------
+                 5509
+
+1 row selected.
+

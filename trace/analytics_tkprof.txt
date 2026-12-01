@@ -1,0 +1,226 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Tue Dec 1 14:58:14 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\DEJOIE\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_13884_RCM_ANALYTICS_CLEAN.trc
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+The following statement encountered a error during parse:
+
+SELECT stock_code,
+       description,
+       cancellation_value,
+       DENSE_RANK() OVER (ORDER BY cancellation_value DESC) AS cancellation_rank
+FROM (
+  SELECT p.stock_code,
+         MAX(p.description) AS description,
+         SUM(
+           CASE
+             WHEN i.transaction_type = 'CANCELLATION'
+             THEN ABS(ii.quantity * ii.unit_price)
+             ELSE 0
+           END
+         ) AS cancellation_value
+  FROM product p
+  JOIN invoice_item ii ON ii.product_id = p.product_id
+  JOIN invoice i ON i.invoice_id = ii.invoice_id
+  GROUP BY p.stock_code
+)
+ORDER BY cancellation_rank, stock_code
+FETCH FIRST 15 ROWS ONLY
+/* phase6 traced analytics */
+
+Error encountered: ORA-44201
+********************************************************************************
+
+SELECT stock_code,
+       description,
+       cancellation_value,
+       DENSE_RANK() OVER (ORDER BY cancellation_value DESC) AS cancellation_rank
+FROM (
+  SELECT p.stock_code,
+         MAX(p.description) AS description,
+         SUM(
+           CASE
+             WHEN i.transaction_type = 'CANCELLATION'
+             THEN ABS(ii.quantity * ii.unit_price)
+             ELSE 0
+           END
+         ) AS cancellation_value
+  FROM product p
+  JOIN invoice_item ii ON ii.product_id = p.product_id
+  JOIN invoice i ON i.invoice_id = ii.invoice_id
+  GROUP BY p.stock_code
+)
+ORDER BY cancellation_rank, stock_code
+FETCH FIRST 15 ROWS ONLY
+/* phase6 traced analytics */
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.02       0.09          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        2      0.01       0.02          0       1549          0          15
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.03       0.12          0       1549          0          15
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        15         15         15  VIEW  (cr=1549 pr=0 pw=0 time=22211 us starts=1 cost=2 size=5220 card=15)
+        15         15         15   WINDOW SORT PUSHED RANK (cr=1549 pr=0 pw=0 time=22189 us starts=1 cost=2 size=300 card=1)
+       813        813        813    VIEW  (cr=1549 pr=0 pw=0 time=21331 us starts=1 cost=1 size=300 card=1)
+       813        813        813     WINDOW SORT (cr=1549 pr=0 pw=0 time=21306 us starts=1 cost=1 size=347 card=1)
+       813        813        813      SORT GROUP BY NOSORT (cr=1549 pr=0 pw=0 time=11464 us starts=1 cost=1 size=347 card=1)
+       994        994        994       NESTED LOOPS  (cr=1549 pr=0 pw=0 time=17578 us starts=1 cost=0 size=347 card=1)
+       994        994        994        NESTED LOOPS  (cr=555 pr=0 pw=0 time=13225 us starts=1 cost=0 size=347 card=1)
+       994        994        994         NESTED LOOPS  (cr=551 pr=0 pw=0 time=10484 us starts=1 cost=0 size=326 card=1)
+       813        813        813          TABLE ACCESS BY INDEX ROWID PRODUCT (cr=10 pr=0 pw=0 time=1316 us starts=1 cost=0 size=287 card=1)
+       813        813        813           INDEX FULL SCAN UQ_PRODUCT_STOCK (cr=3 pr=0 pw=0 time=491 us starts=1 cost=0 size=0 card=1)(object id 75720)
+       994        994        994          TABLE ACCESS BY INDEX ROWID INVOICE_ITEM (cr=541 pr=0 pw=0 time=7136 us starts=813 cost=0 size=39 card=1)
+       994        994        994           INDEX RANGE SCAN IDX_ITEM_PRODUCT (cr=22 pr=0 pw=0 time=3163 us starts=813 cost=0 size=0 card=1)(object id 75752)
+       994        994        994         INDEX UNIQUE SCAN PK_INVOICE (cr=4 pr=0 pw=0 time=1866 us starts=994 cost=0 size=0 card=1)(object id 75723)
+       994        994        994        TABLE ACCESS BY INDEX ROWID INVOICE (cr=994 pr=0 pw=0 time=3636 us starts=994 cost=0 size=21 card=1)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            8        0.00          0.00
+  SQL*Net message to client                       2        0.00          0.00
+  SQL*Net message from client                     2        0.00          0.00
+********************************************************************************
+
+SQL ID: dmnwryc0at6m6 Plan Hash: 0
+
+begin DBMS_SESSION.SESSION_TRACE_ENABLE(waits => :1,binds => :2); end;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      1      0.02       0.01          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        1      0.02       0.01          0          0          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 7htmzqjp7jt1p Plan Hash: 0
+
+begin DBMS_SESSION.SESSION_TRACE_DISABLE(); end;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+SQL ID: ftj9uawt4wwzb Plan Hash: 1884964958
+
+select condition 
+from
+ cdef$ where rowid=:1
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          6          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.00       0.00          0          6          0           3
+
+Misses in library cache during parse: 0
+Optimizer mode: CHOOSE
+Parsing user id: SYS   (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 time=27 us starts=1 cost=1 size=15 card=1)
+
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.02       0.09          0          0          0           0
+Execute      3      0.02       0.01          0          0          0           2
+Fetch        2      0.01       0.02          0       1549          0          15
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.05       0.13          0       1549          0          17
+
+Misses in library cache during parse: 1
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       3        0.00          0.00
+  SQL*Net message from client                     3        0.00          0.00
+  PGA memory operation                            8        0.00          0.00
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          6          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.00       0.00          0          6          0           3
+
+Misses in library cache during parse: 0
+
+    3  user  SQL statements in session.
+    1  internal SQL statements in session.
+    4  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\DEJOIE\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_13884_RCM_ANALYTICS_CLEAN.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+       3  user  SQL statements in trace file.
+       1  internal SQL statements in trace file.
+       4  SQL statements in trace file.
+       4  unique SQL statements in trace file.
+     163  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

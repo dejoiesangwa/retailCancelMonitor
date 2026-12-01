@@ -1,4 +1,4 @@
--- Student: Dejoie Sangwa | ID: REPLACE_WITH_STUDENT_ID | Group: REPLACE_WITH_GROUP
+-- Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
 -- Project: Retail Cancellation Monitor | Phase IV: Indexes
 SET ECHO ON
 SET FEEDBACK ON
@@ -37,6 +37,14 @@ CREATE INDEX idx_item_invoice
 
 CREATE INDEX idx_item_product
   ON invoice_item (product_id)
+  TABLESPACE &index_tablespace;
+
+CREATE INDEX idx_audit_result_time
+  ON audit_log (action_result, changed_at)
+  TABLESPACE &index_tablespace;
+
+CREATE INDEX idx_audit_user_time
+  ON audit_log (changed_by, changed_at)
   TABLESPACE &index_tablespace;
 
 -- A case-insensitive unique function-based index prevents spelling variants that

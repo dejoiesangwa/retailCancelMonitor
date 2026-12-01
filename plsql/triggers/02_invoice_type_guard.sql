@@ -1,5 +1,5 @@
--- Student: Dejoie Sangwa | ID: REPLACE_WITH_STUDENT_ID | Group: REPLACE_WITH_GROUP
--- Project: Retail Cancellation Monitor | Cross-column invoice rule
+-- Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
+-- Project: Retail Cancellation Monitor | Phase VI invoice consistency trigger
 SET ECHO ON
 SET FEEDBACK ON
 WHENEVER SQLERROR EXIT SQL.SQLCODE
@@ -19,6 +19,9 @@ BEGIN
       'A non-C-prefixed invoice number must have transaction type SALE.'
     );
   END IF;
+EXCEPTION
+  WHEN OTHERS THEN
+    RAISE;
 END;
 /
 

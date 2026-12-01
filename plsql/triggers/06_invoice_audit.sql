@@ -1,5 +1,5 @@
--- Student: Dejoie Sangwa | ID: REPLACE_WITH_STUDENT_ID | Group: REPLACE_WITH_GROUP
--- Project: Retail Cancellation Monitor | Invoice audit trail
+-- Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
+-- Project: Retail Cancellation Monitor | Phase VI invoice row audit trigger
 SET ECHO ON
 SET FEEDBACK ON
 WHENEVER SQLERROR EXIT SQL.SQLCODE
@@ -36,10 +36,15 @@ BEGIN
   END;
 
   INSERT INTO audit_log (
-    table_name, operation_type, record_key, old_values, new_values
+    table_name, operation_type, record_key, action_result,
+    action_message, old_values, new_values
   ) VALUES (
-    'INVOICE', l_operation, l_key, l_old, l_new
+    'INVOICE', l_operation, l_key, 'ALLOWED',
+    'Row change completed.', l_old, l_new
   );
+EXCEPTION
+  WHEN OTHERS THEN
+    RAISE;
 END;
 /
 

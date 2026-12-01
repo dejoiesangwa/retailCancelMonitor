@@ -1,4 +1,4 @@
--- Student: Dejoie Sangwa | ID: REPLACE_WITH_STUDENT_ID | Group: REPLACE_WITH_GROUP
+-- Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
 -- Project: Retail Cancellation Monitor | Explain plan before and after date index
 SET ECHO ON
 SET FEEDBACK ON

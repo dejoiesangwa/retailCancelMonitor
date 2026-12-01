@@ -1,0 +1,10 @@
+flowchart LR
+  A[1. Data source\nUCI workbook -> exact 1,000-row CSV]
+  B[2. Quality and design\nProfiles, quality counts, 3NF, ERD, dictionary]
+  C[3. Oracle database\nDedicated PDB, admin, data/index/temp tablespaces]
+  D[4. Clean and load\nPython text staging -> PL/SQL validation and normalized load]
+  E[5. Business logic\nPackage, 3 procedures, 4 functions, cursors, window SQL]
+  F[6. Security and audit\nWeekday/holiday triggers, audit log, read-only user]
+  G[7. Innovation\nLive Streamlit dashboard through protected views]
+  H[8. Final results\nKPIs, cancellation analysis, quality and security evidence]
+  A --> B --> C --> D --> E --> F --> G --> H

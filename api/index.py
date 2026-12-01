@@ -1,3 +1,5 @@
+# Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
+# Project: Retail Cancellation Monitor
 """FastAPI dashboard entrypoint for Vercel.
 
 Streamlit remains the richer local interface. Vercel imports the ASGI ``app`` object in
@@ -19,7 +21,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from python.common.db import connect  # noqa: E402
+from python.common.db import connect_dashboard, dashboard_owner  # noqa: E402
+
+ORACLE_OWNER = dashboard_owner()
 
 
 app = FastAPI(
@@ -30,7 +34,7 @@ app = FastAPI(
 
 
 def fetch_one(sql: str) -> dict[str, Any]:
-    with connect() as connection:
+    with connect_dashboard() as connection:
         with connection.cursor() as cursor:
             cursor.execute(sql)
             columns = [item[0].lower() for item in cursor.description]
@@ -41,7 +45,7 @@ def fetch_one(sql: str) -> dict[str, Any]:
 
 
 def fetch_all(sql: str) -> list[dict[str, Any]]:
-    with connect() as connection:
+    with connect_dashboard() as connection:
         with connection.cursor() as cursor:
             cursor.execute(sql)
             columns = [item[0].lower() for item in cursor.description]
@@ -88,7 +92,7 @@ def health() -> dict[str, object]:
 def summary() -> dict[str, object]:
     try:
         metrics = fetch_one(
-            """
+            f"""
             SELECT NVL(SUM(sales_value), 0) AS gross_sales,
                    NVL(SUM(cancellation_value), 0) AS cancellation_value,
                    NVL(SUM(line_amount), 0) AS signed_net_value,
@@ -97,13 +101,13 @@ def summary() -> dict[str, object]:
                    COUNT(DISTINCT CASE WHEN transaction_type = 'CANCELLATION' THEN invoice_no END)
                      AS cancellation_invoices,
                    COUNT(*) AS loaded_lines
-            FROM vw_transaction_detail
+            FROM {ORACLE_OWNER}.vw_transaction_detail
             """
         )
         issues = fetch_all(
-            """
+            f"""
             SELECT issue_code, severity, SUM(issue_count) AS issue_count
-            FROM vw_data_quality_summary
+            FROM {ORACLE_OWNER}.vw_data_quality_summary
             GROUP BY issue_code, severity
             ORDER BY severity, issue_count DESC, issue_code
             """

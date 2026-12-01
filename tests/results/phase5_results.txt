@@ -1,0 +1,55 @@
+PASS | normal cancellation rate                                                                                                                                                                                             
+PASS | edge cancellation rate with no rows                                                                                                                                                                                  
+PASS | invalid cancellation date range rejected                                                                                                                                                                             
+PASS | normal invoice total = 349.89                                                                                                                                                                                        
+PASS | invalid invoice lookup rejected                                                                                                                                                                                      
+PASS | normal customer net value = 345.23                                                                                                                                                                                   
+PASS | invalid customer lookup rejected                                                                                                                                                                                     
+PASS | weekday is restricted                                                                                                                                                                                                
+PASS | ordinary weekend is allowed                                                                                                                                                                                          
+PASS | registered holiday is restricted                                                                                                                                                                                     
+Batch 1 staging summary                                                                                                                                                                                                     
+DUPLICATE   5                                                                                                                                                                                                               
+LOADED      994                                                                                                                                                                                                             
+REJECTED    1                                                                                                                                                                                                               
+Issue summary                                                                                                                                                                                                               
+ERROR MISSING_DESCRIPTION                    1                                                                                                                                                                              
+ERROR NONPOSITIVE_UNIT_PRICE                 1                                                                                                                                                                              
+ERROR QUANTITY_DIRECTION_MISMATCH            1                                                                                                                                                                              
+WARNING EXACT_DUPLICATE                      5                                                                                                                                                                              
+WARNING MISSING_CUSTOMER_ID                  253                                                                                                                                                                            
+PASS | explicit-cursor summary procedure                                                                                                                                                                                    
+PASS | batch transaction procedure                                                                                                                                                                                          
+PASS | invalid batch rejected                                                                                                                                                                                               
+PASS | IN, OUT and IN OUT description procedure                                                                                                                                                                             
+PASS | rollback restored original product                                                                                                                                                                                   
+PASS | invalid product rejected                                                                                                                                                                                             
+
+PL/SQL procedure successfully completed.
+
+=== Compilation evidence ===
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                                             
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                                            
+FN_CANCELLATION_RATE                                                                                                             FUNCTION                VALID                                                              
+FN_CUSTOMER_NET_VALUE                                                                                                            FUNCTION                VALID                                                              
+FN_INVOICE_TOTAL                                                                                                                 FUNCTION                VALID                                                              
+FN_IS_RESTRICTED_DAY                                                                                                             FUNCTION                VALID                                                              
+PKG_RETAIL_MONITOR                                                                                                               PACKAGE                 VALID                                                              
+PKG_RETAIL_SECURITY                                                                                                              PACKAGE                 VALID                                                              
+PKG_RETAIL_MONITOR                                                                                                               PACKAGE BODY            VALID                                                              
+PKG_RETAIL_SECURITY                                                                                                              PACKAGE BODY            VALID                                                              
+PRC_PRINT_BATCH_SUMMARY                                                                                                          PROCEDURE               VALID                                                              
+PRC_PROCESS_RETAIL_BATCH                                                                                                         PROCEDURE               VALID                                                              
+PRC_UPDATE_PRODUCT_DESCRIPTION                                                                                                   PROCEDURE               VALID                                                              
+TRG_INVOICE_ACCESS_GUARD                                                                                                         TRIGGER                 VALID                                                              
+TRG_INVOICE_AUDIT                                                                                                                TRIGGER                 VALID                                                              
+TRG_INVOICE_ITEM_ACCESS_GUARD                                                                                                    TRIGGER                 VALID                                                              
+TRG_INVOICE_TYPE_GUARD                                                                                                           TRIGGER                 VALID                                                              
+TRG_PRODUCT_ACCESS_GUARD                                                                                                         TRIGGER                 VALID                                                              
+
+16 rows selected.
+
+
+no rows selected
+

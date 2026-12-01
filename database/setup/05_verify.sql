@@ -1,4 +1,4 @@
--- Student: Dejoie Sangwa | ID: REPLACE_WITH_STUDENT_ID | Group: REPLACE_WITH_GROUP
+-- Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
 -- Project: Retail Cancellation Monitor | Phase III: Verification evidence
 SET ECHO ON
 SET FEEDBACK ON
@@ -32,23 +32,25 @@ FROM dba_users
 WHERE username = UPPER('&admin_user');
 
 PROMPT === Permanent tablespace sizes and autoextend ===
-SELECT tablespace_name,
-       ROUND(bytes / 1024 / 1024) AS size_mb,
-       autoextensible,
-       ROUND(increment_by * block_size / 1024 / 1024) AS next_mb,
-       ROUND(maxbytes / 1024 / 1024) AS max_mb
-FROM dba_data_files
-WHERE tablespace_name IN (UPPER('&data_tablespace'), UPPER('&index_tablespace'))
-ORDER BY tablespace_name;
+SELECT f.tablespace_name,
+       ROUND(f.bytes / 1024 / 1024) AS size_mb,
+       f.autoextensible,
+       ROUND(f.increment_by * t.block_size / 1024 / 1024) AS next_mb,
+       ROUND(f.maxbytes / 1024 / 1024) AS max_mb
+FROM dba_data_files f
+JOIN dba_tablespaces t ON t.tablespace_name = f.tablespace_name
+WHERE f.tablespace_name IN (UPPER('&data_tablespace'), UPPER('&index_tablespace'))
+ORDER BY f.tablespace_name;
 
 PROMPT === Temporary tablespace size and autoextend ===
-SELECT tablespace_name,
-       ROUND(bytes / 1024 / 1024) AS size_mb,
-       autoextensible,
-       ROUND(increment_by * block_size / 1024 / 1024) AS next_mb,
-       ROUND(maxbytes / 1024 / 1024) AS max_mb
-FROM dba_temp_files
-WHERE tablespace_name = UPPER('&temp_tablespace');
+SELECT f.tablespace_name,
+       ROUND(f.bytes / 1024 / 1024) AS size_mb,
+       f.autoextensible,
+       ROUND(f.increment_by * t.block_size / 1024 / 1024) AS next_mb,
+       ROUND(f.maxbytes / 1024 / 1024) AS max_mb
+FROM dba_temp_files f
+JOIN dba_tablespaces t ON t.tablespace_name = f.tablespace_name
+WHERE f.tablespace_name = UPPER('&temp_tablespace');
 
 PROMPT === User quotas ===
 SELECT username, tablespace_name, max_bytes

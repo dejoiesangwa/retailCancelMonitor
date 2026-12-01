@@ -1,13 +1,14 @@
 # Phase III setup
 
-These scripts implement the lecturer's Phase III requirements for Oracle XE 21c.
-They intentionally do not guess the student ID or group.
+These scripts implement the lecturer's Phase III requirements for Oracle XE 21c using
+Dejoie Sangwa's final identity values.
 
 ## Before running
 
 1. Copy `database/project_config.example.sql` to `database/project_config.sql`.
-2. Fill in `student_id`, `group_name`, `pdb_name`, datafile paths, and the `55xx`
-   Enterprise Manager port. The PDB name must be no more than 30 characters.
+2. Enter only the local password and confirm the Oracle datafile paths. The supplied
+   example already contains ID `202521SEN209`, Group `I`, PDB
+   `i_202521sen209_dejoie_rcm_db`, and EM Express port `5509`.
 3. Open SQL*Plus as a Windows user who may connect as local SYSDBA.
 
 ## Run order

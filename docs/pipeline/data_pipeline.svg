@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071526"/><stop offset="1" stop-color="#122a43"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".28"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#62d6c8"/></marker>
+    <style>.title{font:700 48px Arial;fill:#fff}.sub{font:20px Arial;fill:#adc3d8}.n{font:700 24px Arial;fill:#071526}.h{font:700 22px Arial;fill:#fff}.b{font:17px Arial;fill:#dce8f2}.arrow{stroke:#62d6c8;stroke-width:5;fill:none;marker-end:url(#arrow)}.card{stroke:#3c607a;stroke-width:2;filter:url(#shadow)}</style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="90" y="88" class="title">Retail Cancellation Monitor — Data Pipeline</text>
+  <text x="92" y="126" class="sub">Eight assessed stages • Oracle PL/SQL remains the source of truth</text>
+  <g class="arrow"><path d="M400 290 H470"/><path d="M770 290 H840"/><path d="M1140 290 H1210"/><path d="M1360 405 V485"/><path d="M1210 630 H1140"/><path d="M840 630 H770"/><path d="M470 630 H400"/></g>
+  <g transform="translate(90 190)"><rect class="card" width="310" height="200" rx="24" fill="#167c80"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">1</text><text x="28" y="102" class="h">Data source</text><text x="28" y="136" class="b">UCI Online Retail</text><text x="28" y="164" class="b">Exact 1,000-row CSV</text></g>
+  <g transform="translate(460 190)"><rect class="card" width="310" height="200" rx="24" fill="#24557a"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">2</text><text x="28" y="102" class="h">Quality and design</text><text x="28" y="136" class="b">Profiles • quality counts</text><text x="28" y="164" class="b">3NF • ERD • dictionary</text></g>
+  <g transform="translate(830 190)"><rect class="card" width="310" height="200" rx="24" fill="#334a84"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">3</text><text x="28" y="102" class="h">Oracle database</text><text x="28" y="136" class="b">Dedicated PDB and admin</text><text x="28" y="164" class="b">Data • index • temp spaces</text></g>
+  <g transform="translate(1200 190)"><rect class="card" width="310" height="200" rx="24" fill="#594385"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">4</text><text x="28" y="102" class="h">Clean and load</text><text x="28" y="136" class="b">Python text staging</text><text x="28" y="164" class="b">PL/SQL validate + normalize</text></g>
+  <g transform="translate(1200 530)"><rect class="card" width="310" height="200" rx="24" fill="#78436f"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">5</text><text x="28" y="102" class="h">Business logic</text><text x="28" y="136" class="b">Package • procedures • functions</text><text x="28" y="164" class="b">Cursors • window analysis</text></g>
+  <g transform="translate(830 530)"><rect class="card" width="310" height="200" rx="24" fill="#8a4e55"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">6</text><text x="28" y="102" class="h">Security and audit</text><text x="28" y="136" class="b">Weekday + holiday triggers</text><text x="28" y="164" class="b">Audit log • read-only user</text></g>
+  <g transform="translate(460 530)"><rect class="card" width="310" height="200" rx="24" fill="#9c653c"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">7</text><text x="28" y="102" class="h">Innovation</text><text x="28" y="136" class="b">Live Streamlit dashboard</text><text x="28" y="164" class="b">Protected Oracle views</text></g>
+  <g transform="translate(90 530)"><rect class="card" width="310" height="200" rx="24" fill="#42704f"/><circle cx="48" cy="48" r="28" fill="#f4c95d"/><text x="40" y="57" class="n">8</text><text x="28" y="102" class="h">Final results</text><text x="28" y="136" class="b">KPIs • cancellations • quality</text><text x="28" y="164" class="b">Security evidence • presentation</text></g>
+  <rect x="90" y="800" width="1420" height="2" fill="#31506a"/>
+  <text x="90" y="842" class="sub">1,000 staged = 994 loaded + 5 duplicates + 1 rejected • PDB: i_202521sen209_dejoie_rcm_db</text>
+</svg>

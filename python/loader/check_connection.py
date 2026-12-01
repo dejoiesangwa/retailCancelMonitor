@@ -1,3 +1,5 @@
+# Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
+# Project: Retail Cancellation Monitor
 """Verify that the configured Oracle account is connected to the intended PDB."""
 
 from __future__ import annotations

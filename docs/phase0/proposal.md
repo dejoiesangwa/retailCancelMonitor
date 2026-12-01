@@ -1,8 +1,8 @@
 # Retail Cancellation Monitor proposal
 
 **Student:** Dejoie Sangwa
-**Student ID:** `REPLACE_WITH_STUDENT_ID`
-**Group:** `REPLACE_WITH_GROUP`
+**Student ID:** `202521SEN209`
+**Group:** `I`
 **Course:** INSY 8311, Database Development with PL/SQL
 
 ## Problem and motivation
@@ -72,13 +72,13 @@ and dashboard connection health.
 
 ## Main risks and controls
 
-- The detailed instructions for later phases have not yet been released. The repository
-  separates setup, DDL, DML, PL/SQL, triggers, tests, and UI so new requirements can be
-  added without redesigning the core.
+- The Phase V–VII requirements are implemented in separate PL/SQL, trigger, trace,
+  test, innovation, documentation, and presentation folders so each assessed feature
+  remains easy to locate and demonstrate.
 - A demonstration sample can misrepresent population rates. The sampler selects complete
   invoices in deterministic random order and only guarantees a small minimum number of
   cancellations. Reports must state when they use the sample.
 - `C` identifies cancellations, not necessarily customer product returns. Terminology in
   the schema and UI remains “cancellation.”
-- The actual PDB name and EM Express port require the student's group and ID. Scripts keep
-  these values centralized and will not guess them.
+- The final database identity is `i_202521sen209_dejoie_rcm_db`; EM Express uses port
+  `5509`. The values remain centralized in the project configuration.

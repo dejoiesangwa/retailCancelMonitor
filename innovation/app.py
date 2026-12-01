@@ -1,3 +1,5 @@
+# Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
+# Project: Retail Cancellation Monitor
 """Streamlit interface for the Oracle Retail Cancellation Monitor."""
 
 from __future__ import annotations
@@ -14,7 +16,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from python.common.db import connect  # noqa: E402
+from python.common.db import connect_dashboard, dashboard_owner  # noqa: E402
+
+ORACLE_OWNER = dashboard_owner()
 
 
 st.set_page_config(
@@ -26,7 +30,7 @@ st.set_page_config(
 
 @st.cache_data(ttl=60)
 def query_dataframe(sql: str, binds: dict[str, object] | None = None) -> pd.DataFrame:
-    with connect() as connection:
+    with connect_dashboard() as connection:
         with connection.cursor() as cursor:
             cursor.execute(sql, binds or {})
             columns = [item[0].lower() for item in cursor.description]
@@ -44,12 +48,16 @@ st.caption("Oracle PL/SQL rules • Python dashboard • UCI Online Retail data"
 
 try:
     bounds = query_dataframe(
-        "SELECT MIN(TRUNC(invoice_date)) AS min_date, "
-        "MAX(TRUNC(invoice_date)) AS max_date FROM invoice"
+        f"SELECT min_date, max_date FROM {ORACLE_OWNER}.vw_dashboard_bounds"
     )
     countries = query_dataframe(
-        "SELECT country_name FROM country ORDER BY country_name"
+        f"SELECT country_name FROM {ORACLE_OWNER}.vw_dashboard_countries "
+        "ORDER BY country_name"
     )["country_name"].tolist()
+    connection_identity = query_dataframe(
+        "SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS pdb_name, "
+        "SYS_CONTEXT('USERENV', 'SESSION_USER') AS session_user FROM dual"
+    ).iloc[0]
 except Exception as exc:
     st.error("The dashboard could not connect to the prepared Oracle schema.")
     st.code(str(exc))
@@ -72,6 +80,14 @@ with st.sidebar:
         max_value=maximum_date,
     )
     selected_country = st.selectbox("Country", ["All countries", *countries])
+    invoice_search = st.text_input(
+        "Exact invoice lookup",
+        help="The value is sent to Oracle as a bind variable. Try: ' OR 1=1 --",
+    )
+    st.caption(
+        f"PDB: {connection_identity['pdb_name']} | "
+        f"User: {connection_identity['session_user']}"
+    )
     if st.button("Refresh Oracle data"):
         st.cache_data.clear()
         st.rerun()
@@ -85,11 +101,13 @@ binds = {
     "date_from": date_from,
     "date_to_exclusive": date_to + timedelta(days=1),
     "country_name": None if selected_country == "All countries" else selected_country,
+    "invoice_search": invoice_search.strip() or None,
 }
 filter_sql = """
   invoice_date >= :date_from
   AND invoice_date < :date_to_exclusive
   AND (:country_name IS NULL OR country_name = :country_name)
+  AND (:invoice_search IS NULL OR invoice_no = :invoice_search)
 """
 
 overview = query_dataframe(
@@ -101,7 +119,7 @@ overview = query_dataframe(
              AS sale_invoices,
            COUNT(DISTINCT CASE WHEN transaction_type = 'CANCELLATION' THEN invoice_no END)
              AS cancellation_invoices
-    FROM vw_transaction_detail
+    FROM {ORACLE_OWNER}.vw_transaction_detail
     WHERE {filter_sql}
     """,
     binds,
@@ -116,8 +134,8 @@ metric_columns[4].metric(
     "Cancellation invoices", f"{int(overview['cancellation_invoices']):,}"
 )
 
-overview_tab, cancellation_tab, quality_tab, detail_tab = st.tabs(
-    ["Overview", "Cancellations", "Data quality", "Transactions"]
+overview_tab, cancellation_tab, quality_tab, detail_tab, security_tab = st.tabs(
+    ["Overview", "Cancellations", "Data quality", "Transactions", "Security"]
 )
 
 with overview_tab:
@@ -127,7 +145,7 @@ with overview_tab:
                SUM(sales_value) AS gross_sales,
                SUM(cancellation_value) AS cancellation_value,
                SUM(line_amount) AS signed_net_value
-        FROM vw_transaction_detail
+        FROM {ORACLE_OWNER}.vw_transaction_detail
         WHERE {filter_sql}
         GROUP BY TRUNC(invoice_date)
         ORDER BY transaction_day
@@ -160,7 +178,7 @@ with cancellation_tab:
                description,
                SUM(ABS(quantity)) AS cancelled_units,
                SUM(cancellation_value) AS cancellation_value
-        FROM vw_transaction_detail
+        FROM {ORACLE_OWNER}.vw_transaction_detail
         WHERE {filter_sql}
           AND transaction_type = 'CANCELLATION'
         GROUP BY stock_code, description
@@ -174,10 +192,10 @@ with cancellation_tab:
 
 with quality_tab:
     quality = query_dataframe(
-        """
+        f"""
         SELECT batch_id, source_file_name, batch_status,
                issue_code, severity, issue_count
-        FROM vw_data_quality_summary
+        FROM {ORACLE_OWNER}.vw_data_quality_summary
         ORDER BY batch_id DESC, severity, issue_count DESC
         """
     )
@@ -193,7 +211,7 @@ with detail_tab:
         f"""
         SELECT invoice_no, invoice_date, transaction_type, country_name,
                stock_code, description, quantity, unit_price, line_amount
-        FROM vw_transaction_detail
+        FROM {ORACLE_OWNER}.vw_transaction_detail
         WHERE {filter_sql}
         ORDER BY invoice_date DESC, invoice_no, stock_code
         FETCH FIRST 500 ROWS ONLY
@@ -202,3 +220,18 @@ with detail_tab:
     )
     st.dataframe(detail, use_container_width=True, hide_index=True)
     st.caption("The table is capped at 500 rows for a fast classroom demonstration.")
+
+with security_tab:
+    security = query_dataframe(
+        f"""
+        SELECT event_day, table_name, operation_type, action_result, attempt_count
+        FROM {ORACLE_OWNER}.vw_audit_security_summary
+        ORDER BY event_day DESC, table_name, operation_type, action_result
+        """
+    )
+    st.subheader("Allowed and denied database attempts")
+    st.dataframe(security, use_container_width=True, hide_index=True)
+    st.caption(
+        "The dashboard account has SELECT access to reporting views only. "
+        "PL/SQL triggers and the autonomous audit logger enforce and record DML rules."
+    )

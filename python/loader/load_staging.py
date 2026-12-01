@@ -1,3 +1,5 @@
+# Student: Dejoie Sangwa | ID: 202521SEN209 | Group: I
+# Project: Retail Cancellation Monitor
 """Load the generated retail CSV into Oracle's all-text staging table.
 
 Python only transports source values. Validation, cleaning, cancellation rules, and

@@ -21,10 +21,28 @@
 - No-orphan checks.
 - Join, GROUP BY, subquery, and view results.
 
-## Later phases
+## Phase V
 
-- Successful package compilation and calls.
-- Cursor output and exception demonstrations.
-- Trigger restriction test and audit-log evidence.
-- Live Streamlit connection and dashboard screens.
-- Final repository run-through and presentation evidence.
+- [x] Successful package, procedure and function calls.
+- [x] Explicit cursor, BULK COLLECT/FORALL and exception demonstrations.
+- [x] Savepoint/commit/rollback proof and caller-owned rollback proof.
+- [x] Four window-function analyses.
+- [x] Zero invalid objects and zero USER_ERRORS.
+
+## Phase VI
+
+- [x] Weekday INSERT, UPDATE and DELETE denied with clear messages.
+- [x] Holiday INSERT denied and weekend INSERT allowed.
+- [x] Every allowed/denied attempt retained in AUDIT_LOG with user and time.
+- [x] Two SQL Trace/TKPROF files and written comparison.
+- [x] Read-only account, SQL-injection payload and blocked-DML proof.
+- [x] Phase VI report with all eight answers, screenshots and feedback.
+
+## Phase VII
+
+- [x] Complete root README and exact run order.
+- [x] Editable business process and ERD plus exported images.
+- [x] Eight-stage data-pipeline PNG and source.
+- [x] Live Streamlit overview and security screenshots.
+- [x] Exactly ten validated presentation slides with speaker notes.
+- [x] No committed passwords, `.env`, wallet or source workbook.
